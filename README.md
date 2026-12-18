@@ -1,58 +1,103 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍽️ Court Order — Food Court Ordering System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Court Order adalah aplikasi web untuk mengelola pemesanan makanan di food court, dibangun untuk kompetisi **Techcomfest**. Pelanggan dapat memesan dari beberapa merchant sekaligus dalam satu food court, sementara merchant, pemilik food court, dan superadmin masing-masing punya dashboard untuk mengelola operasionalnya.
 
-## About Laravel
+Dibangun dengan **Laravel 13**, **Blade**, dan **Tailwind CSS 4**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Untuk Pelanggan
+- Landing page dengan carousel banner food court
+- Pilih food court lalu jelajahi semua merchant di dalamnya
+- Lihat menu tiap merchant, diurutkan dengan tag bestseller
+- Keranjang belanja lintas-merchant (disimpan di `localStorage`)
+- Checkout dengan data diri pelanggan
+- Pelacakan status pesanan per merchant secara real-time
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Untuk Merchant
+- Dashboard ringkasan pesanan dan pendapatan hari ini
+- Kelola pesanan (terima, proses, selesaikan)
+- CRUD menu lengkap dengan kategori dan upload foto
+- Tandai menu sebagai bestseller
 
-## Learning Laravel
+### Untuk Pemilik Food Court (Owner)
+- Dashboard overview merchant dan pendapatan
+- Registrasi dan pengelolaan merchant
+- Upload banner untuk landing page
+- Pengaturan detail food court (nama, lokasi, jam operasional)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Untuk Superadmin
+- Dashboard statistik seluruh sistem
+- CRUD food court
+- Registrasi akun pemilik food court
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Tech Stack
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Layer | Teknologi |
+|---|---|
+| Backend | Laravel 13 (PHP ^8.4) |
+| Frontend | Blade, Tailwind CSS 4, Vite |
+| Database | MySQL / PostgreSQL |
+| Testing | Pest |
+| Auth | Session-based, role middleware (customer, merchant, owner, superadmin) |
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🚀 Instalasi Cepat
 
 ```bash
-composer require laravel/boost --dev
+# 1. Install dependencies
+composer install
+npm install
 
-php artisan boost:install
+# 2. Konfigurasi environment
+cp .env.example .env
+php artisan key:generate
+
+# 3. Atur koneksi database di .env, lalu jalankan migrasi + seeder
+php artisan migrate --seed
+
+# 4. Buat symlink storage untuk upload file
+php artisan storage:link
+
+# 5. Build asset frontend
+npm run build
+
+# 6. Jalankan server
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka di browser: `http://localhost:8000`
 
-## Contributing
+Panduan instalasi lengkap, kredensial demo login, palet warna, dan struktur proyek tersedia di [`INSTALLATION.md`](INSTALLATION.md).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📂 Struktur Proyek (ringkas)
 
-## Code of Conduct
+```
+app/
+├── Http/Controllers/     # AuthController, Customer/Merchant/Owner/Superadmin Controllers
+├── Http/Middleware/      # RoleMiddleware
+├── Models/               # User, Foodcourt, Merchant, MenuItem, Order, OrderItem, Banner, AuditLog
+└── Services/             # AnalyticsService, CheckoutService
+database/
+├── migrations/
+└── seeders/
+resources/views/
+├── layouts/              # app, dashboard, foodcourt, merchant, superadmin
+├── auth/
+├── customer/
+├── merchant/
+├── owner/
+└── superadmin/
+tests/Feature/            # Pest feature tests
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🧪 Testing
 
-## Security Vulnerabilities
+```bash
+php artisan test
+# atau
+vendor/bin/pest
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 📄 Lisensi
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyek ini dibangun di atas framework [Laravel](https://laravel.com), yang bersumber terbuka di bawah lisensi [MIT](https://opensource.org/licenses/MIT).
