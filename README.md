@@ -36,7 +36,7 @@ Dibangun dengan **Laravel 13**, **Blade**, dan **Tailwind CSS 4**.
 | Layer | Teknologi |
 |---|---|
 | Backend | Laravel 13 (PHP ^8.4) |
-| Frontend | Blade, Tailwind CSS 4, Vite |
+| Frontend | Blade, Vite |
 | Database | MySQL / PostgreSQL |
 | Testing | Pest |
 | Auth | Session-based, role middleware (customer, merchant, owner, superadmin) |
