@@ -40,6 +40,7 @@ Dibangun dengan **Laravel 13**, **Blade**, dan **Tailwind CSS 4**.
 | Database | MySQL / PostgreSQL |
 | Testing | Pest |
 | Auth | Session-based, role middleware (customer, merchant, owner, superadmin) |
+| Mail | Resend |
 
 ## 🚀 Instalasi Cepat
 
